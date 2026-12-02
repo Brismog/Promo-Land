@@ -1,24 +1,21 @@
 from src.data_loader import load_offers
 from Algorithms.linear_search import linear_search
 
-# Load all offers from the dataset
-offers = load_offers()
+offers = load_offers() # Load all offers from the dataset
+results, comparisons = linear_search(offers, "Nike") # Search for offers from Nike
 
-# Search for offers from Nike
-results, comparisons = linear_search(offers, "Nike")
+#------------------------
 
-# Display the offers that match the search
-print("Search results:")
+print("\nSearch results:\n")
 
 for offer in results:
-    print(offer["brand_name"], "-", offer["offer_title"])
+    print(f"{offer['brand_name']} - {offer['offer_title']}") # Show all the offers for the searched brand with their title 
 
-# Show how many comparisons were made
-print("Total comparisons:", comparisons)
+print(f"\nTotal comparisons: {comparisons}") # Show how many comparisons were made
 
-# Show how many offers were found
-print("Total offers found:", len(results))
+print(f"Total offers found: {len(results)}\n") # Show how many offers were found
 
+#------------------------
 
 # To run this test:
 # python -m tests.test_linear_search

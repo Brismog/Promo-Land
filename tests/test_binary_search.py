@@ -1,30 +1,37 @@
 from src.data_loader import load_offers
 from Algorithms.binary_search import binary_search
 
-# Load the offers from the dataset
 offers = load_offers()
 
+#------------------------
+print("\nSearch results:\n")
 
-# Search for offers from Nike
-print("Searching for Nike:")
-results, comparisons = binary_search(offers, "Nike")
-print("Offers found:", len(results))
-print("Comparisons made:", comparisons)
-
-
-# Test the search with a brand that is not in the dataset
-print("\nTesting a brand that does not exist:")
+print("\nTesting a brand that does not exist: Ferrari") # Non-existence brand
 results, comparisons = binary_search(offers, "Ferrari")
-print("Offers found:", len(results))
-print("Comparisons made:", comparisons)
 
+print(f"Total comparisons: {comparisons}")
+print(f"Total offers found: {len(results)}\n")
 
-# Test what happens when the search term is empty
-print("\nTesting an empty search:")
+#------------------------
+
+print("\nTesting an empty search:") # Null Value
 results, comparisons = binary_search(offers, "")
-print("Offers found:", len(results))
-print("Number of comparisons:", comparisons)
 
+print(f"Total comparisons: {comparisons}")
+print(f"Total offers found: {len(results)}\n")
+
+#------------------------
+
+print("\nSearch for an existing brand: Nike\n") # Existing value 
+results, comparisons = binary_search(offers, "Nike")
+
+for offer in results:
+    print(f"{offer['brand_name']} - {offer['offer_title']}")
+    
+print(f"\nTotal comparisons: {comparisons}")
+print(f"Total offers found: {len(results)}\n")
+
+#------------------------
 
 # Run the test from the terminal:
 # python -m tests.test_binary_search
