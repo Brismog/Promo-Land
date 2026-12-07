@@ -4,26 +4,25 @@ from Algorithms.linear_search import linear_search
 from Algorithms.binary_search import binary_search
 from Algorithms.hash_search import HashTable
 
-# Load the dataset and choose a brand to search for
-offers = load_offers()
+offers = load_offers() # Load the dataset and choose a brand to search for
 brand_name = "Nike"
 
-# Count the different brands in the dataset
-unique_brands = set()
+#------------------------
 
+unique_brands = set() # Count the brands - no duplicate
 for offer in offers:
     unique_brands.add(offer["brand_name"].lower())
 
-# Set up the hash table and add the offers
-table_size = max(10, len(unique_brands) * 2)
+
+table_size = max(10, len(unique_brands) * 2) # Smaller load factor 
 hash_table = HashTable(table_size)
 
 for offer in offers:
     hash_table.insert(offer)
 
-# Run each search 1000 times
 repetitions = 1000
 
+#------------------------
 
 # Measure the time taken by linear search
 start_time = time.perf_counter()
@@ -54,31 +53,32 @@ for i in range(repetitions):
 end_time = time.perf_counter()
 hash_time = (end_time - start_time) / repetitions
 
+#------------------------
 
 # Print the results for all three searches
 print("\n========== Performance Test ==========")
-print("Dataset size:", len(offers))
-print("Number of brands:", len(unique_brands))
-print("Search term:", brand_name)
-print("Repetitions:", repetitions)
+print(f"Dataset size: {len(offers)}")
+print(f"Number of brands: {len(unique_brands)}")
+print(f"Search brand: {brand_name}")
+print(f"Repetitions: {repetitions}")
 
 
 print("\n---------- Linear Search ----------")
-print("Offers found:", len(linear_results))
-print("Comparisons:", linear_comparisons)
-print("Average time:", round(linear_time * 1000, 6), "ms")
+print(f"Offers found: {len(linear_results)}")
+print(f"Comparisons: {linear_comparisons}")
+print(f"Average time: {round(linear_time * 1000, 6)} ms")
 
 
 print("\n---------- Binary Search ----------")
-print("Offers found:", len(binary_results))
-print("Comparisons:", binary_comparisons)
-print("Average time:", round(binary_time * 1000, 6), "ms")
+print(f"Offers found: {len(binary_results)}")
+print(f"Comparisons: {binary_comparisons}")
+print(f"Average time: {round(binary_time * 1000, 6)} ms")
 
 
 print("\n---------- Hash Search ----------")
-print("Offers found:", len(hash_results))
-print("Comparisons:", hash_comparisons)
-print("Average time:", round(hash_time * 1000, 6), "ms")
+print(f"Offers found: {len(hash_results)}")
+print(f"Comparisons: {hash_comparisons}")
+print(f"Average time: {round(hash_time * 1000, 6)} ms")
 
 
 # Run using: python -m tests.performance_test

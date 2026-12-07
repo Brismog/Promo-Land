@@ -4,14 +4,9 @@ from Algorithms.linear_search import linear_search
 from Algorithms.binary_search import binary_search
 from Algorithms.hash_search import HashTable
 
-
-# Start the PromoLand app
 app = Flask(__name__, template_folder='../templates', static_folder='../static')
+offers = load_offers() 
 
-# Load the offers from the CSV file
-offers = load_offers()
-
-# Create a hash table and add all offers
 table_size = max(10, len(offers) * 2)
 hash_table = HashTable(table_size)
 
@@ -19,6 +14,7 @@ for offer in offers:
     hash_table.insert(offer)
 
 @app.route('/', methods=['GET', 'POST'])
+
 def home():
 
     search_results = []
